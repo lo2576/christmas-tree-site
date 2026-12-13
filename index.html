@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <meta name="description" content="一棵为你点亮的圣诞树，愿这个冬天温暖而闪亮。">
+  <title>冬日来信 · 圣诞树</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --ink: #f7f3e8;
+      --muted: #b6bfd1;
+      --gold: #f5d78e;
+      --pine: #173c3b;
+      --glass: rgba(17, 26, 46, .74);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 74% 42%, rgba(35, 75, 79, .35), transparent 38%),
+        radial-gradient(ellipse at 12% 5%, rgba(91, 67, 103, .23), transparent 34%),
+        linear-gradient(145deg, #121a31 0%, #111a2b 48%, #172b35 100%);
+      overflow-x: hidden;
+    }
+
+    button { font: inherit; }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .sky::before, .sky::after {
+      position: absolute;
+      content: "";
+      width: 1px;
+      height: 1px;
+      border-radius: 50%;
+      background: #fff7da;
+      box-shadow:
+        9vw 15vh 1px #fff7da, 18vw 38vh 1px #cbd9ed, 25vw 8vh 1px #fff7da,
+        38vw 24vh 1px #dce5ef, 49vw 11vh 1px #fff7da, 58vw 33vh 1px #fff7da,
+        68vw 14vh 1px #dce5ef, 82vw 28vh 1px #fff7da, 94vw 12vh 1px #cbd9ed,
+        12vw 72vh 1px #fff7da, 31vw 61vh 1px #dce5ef, 47vw 80vh 1px #fff7da,
+        76vw 71vh 1px #fff7da, 91vw 84vh 1px #dce5ef;
+      opacity: .65;
+    }
+
+    .sky::after {
+      transform: translate(34px, 42px);
+      opacity: .35;
+    }
+
+    .snow {
+      position: absolute;
+      top: -12px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .86);
+      box-shadow: 0 0 8px rgba(255,255,255,.55);
+      animation: snowfall linear infinite;
+    }
+
+    .snow.burst { width: 7px; height: 7px; }
+
+    @keyframes snowfall {
+      to { transform: translate3d(35px, 110vh, 0); }
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 100vh;
+      margin: 0 auto;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 27px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 13px;
+      letter-spacing: .15em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(245, 215, 142, .35);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 18px;
+    }
+
+    .season {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .12em;
+    }
+
+    header .control {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 11px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(300px, .92fr) minmax(400px, 1.08fr);
+      align-items: center;
+      gap: 30px;
+      padding: 10px 0 24px;
+    }
+
+    .message {
+      position: relative;
+      z-index: 1;
+      max-width: 470px;
+      padding: 28px 0;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 22px;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      font-size: clamp(42px, 5.1vw, 66px);
+      font-weight: 400;
+      letter-spacing: .08em;
+      line-height: 1.22;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--gold);
+    }
+
+    .intro {
+      max-width: 360px;
+      margin: 21px 0 30px;
+      color: #c1c9d6;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .wish-card {
+      min-height: 82px;
+      max-width: 390px;
+      margin: 0 0 25px;
+      padding: 16px 19px;
+      border: 1px solid rgba(245, 215, 142, .18);
+      border-left: 2px solid rgba(245, 215, 142, .75);
+      border-radius: 2px 12px 12px 2px;
+      background: linear-gradient(100deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+    }
+
+    .wish-label {
+      display: block;
+      margin-bottom: 7px;
+      color: #d6bd82;
+      font-size: 10px;
+      letter-spacing: .18em;
+    }
+
+    .wish {
+      margin: 0;
+      color: #f1eee5;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      font-size: 15px;
+      letter-spacing: .04em;
+      line-height: 1.6;
+    }
+
+    .send-wish {
+      max-width: 390px;
+      margin: 22px 0 25px;
+    }
+
+    .send-wish label {
+      display: block;
+      margin-bottom: 9px;
+      color: #d6bd82;
+      font-size: 11px;
+      letter-spacing: .12em;
+    }
+
+    .send-wish-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .send-wish input {
+      min-width: 0;
+      min-height: 43px;
+      flex: 1;
+      padding: 0 13px;
+      border: 1px solid rgba(220, 228, 238, .2);
+      border-radius: 999px;
+      color: #f1eee5;
+      background: rgba(255,255,255,.045);
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .send-wish input::placeholder { color: #aab4c3; }
+    .send-wish input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .send-wish input[aria-invalid="true"] { border-color: #e48a86; }
+
+    .send-wish-help,
+    .send-wish-status {
+      margin: 8px 0 0;
+      color: #aeb8c7;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .send-wish-status:empty { display: none; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .control {
+      display: inline-flex;
+      min-height: 43px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 15px;
+      border: 1px solid rgba(220, 228, 238, .2);
+      border-radius: 999px;
+      color: #e8ebee;
+      background: rgba(255,255,255,.045);
+      cursor: pointer;
+      font-size: 12px;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+
+    .control:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 215, 142, .65);
+      background: rgba(255,255,255,.09);
+    }
+
+    .control:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .control.primary {
+      border-color: rgba(245, 215, 142, .58);
+      color: #171d2d;
+      background: linear-gradient(135deg, #f8e6b5, #e6c574);
+    }
+
+    .control.primary:hover { background: #ffe9b6; }
+    .control-icon { font-size: 15px; line-height: 1; }
+
+    .tree-scene {
+      position: relative;
+      display: grid;
+      min-height: 610px;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .tree-scene::before {
+      position: absolute;
+      z-index: -1;
+      top: 48%;
+      left: 50%;
+      width: min(500px, 100%);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 211, 132, .16), rgba(42, 78, 80, .16) 38%, transparent 70%);
+      content: "";
+      filter: blur(9px);
+    }
+
+    .night-landscape {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: min(520px, 100%);
+      height: 540px;
+      overflow: hidden;
+      transform: translateX(-50%);
+      opacity: .95;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 44%, transparent 100%);
+      mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
+    }
+
+    .night-landscape svg { display: block; width: 100%; height: 100%; }
+
+    .tree-viewport {
+      position: relative;
+      display: grid;
+      width: min(100%, 500px);
+      height: 560px;
+      place-items: center;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .tree-viewport:active { cursor: grabbing; }
+
+    .tree-canvas {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .tree-platform {
+      position: absolute;
+      z-index: 0;
+      top: 485px;
+      left: 50%;
+      width: 300px;
+      height: 48px;
+      border: 1px solid rgba(225, 233, 239, .2);
+      border-radius: 50%;
+      transform: translateX(-50%) rotateX(67deg);
+      background: radial-gradient(ellipse, rgba(225, 238, 245, .22), rgba(118, 166, 192, .06) 58%, transparent 73%);
+      box-shadow: 0 0 35px rgba(119, 205, 222, .11);
+    }
+
+    .tree-scene.spinning .tree-platform { animation: platform-glow 2.5s ease-in-out infinite alternate; }
+
+    @keyframes platform-glow {
+      to { filter: brightness(1.6); }
+    }
+
+    .scene-caption {
+      position: absolute;
+      right: 0;
+      bottom: 12px;
+      left: 0;
+      color: rgba(220, 229, 232, .62);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-align: center;
+    }
+
+    .game-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 11px;
+    }
+
+    .game-controls .control {
+      min-height: 39px;
+      padding: 0 12px;
+      font-size: 11px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0 23px;
+      border-top: 1px solid rgba(221, 229, 239, .1);
+      color: #8995a8;
+      font-size: 10px;
+      letter-spacing: .12em;
+    }
+
+    .footer-note { color: #b3bdc9; }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 36px, 540px); }
+      header { padding: 20px 0 8px; }
+      main {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0;
+      }
+      .message {
+        grid-row: 2;
+        max-width: none;
+        padding: 0 0 24px;
+        text-align: center;
+      }
+      .eyebrow { justify-content: center; margin-bottom: 12px; }
+      h1 { font-size: clamp(38px, 10vw, 53px); }
+      .intro { margin: 13px auto 18px; font-size: 13px; }
+      .wish-card { min-height: 70px; margin: 0 auto 18px; text-align: left; }
+      .controls { justify-content: center; }
+      .control { min-height: 41px; padding: 0 13px; }
+      .tree-scene {
+        grid-row: 1;
+        min-height: 0;
+        height: 575px;
+        margin: 0 -12px;
+      }
+      .night-landscape { top: 12px; width: min(490px, 112%); height: 540px; }
+      .tree-viewport { height: 560px; }
+      .tree-canvas { width: auto; height: 100%; max-width: 100%; }
+      .tree-platform { top: 470px; width: 250px; }
+      .scene-caption { display: none; }
+      footer { padding: 13px 0 17px; }
+    }
+
+    @media (max-width: 390px) {
+      .season { display: none; }
+      .brand { font-size: 11px; }
+      .tree-scene { height: 500px; }
+      .tree-viewport { height: 485px; }
+      .tree-canvas { width: auto; height: 100%; max-width: 100%; }
+      .night-landscape { height: 475px; }
+      .tree-platform { top: 450px; width: 220px; }
+      .control { font-size: 11px; }
+      footer { font-size: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .snow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <div class="page">
+    <header>
+      <a class="brand" href="#" aria-label="冬日来信，首页">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>冬日来信</span>
+      </a>
+      <span class="season">WE WISH YOU A MERRY CHRISTMAS</span>
+      <button class="control music-button" id="music-button" type="button" aria-pressed="false" aria-label="播放英语圣诞颂歌 We Wish You a Merry Christmas" title="We Wish You a Merry Christmas · English Christmas Carol">
+        <span class="control-icon" aria-hidden="true">♫</span>
+        <span>开启音乐</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="message" aria-labelledby="page-title">
+        <p class="eyebrow">A little christmas magic</p>
+        <h1 id="page-title">把冬天，<span>点亮一点。</span></h1>
+        <p class="intro">雪落下来的时候，记得给自己留一份温柔。<br>愿眼前的灯火，也照亮你心里的小小愿望。</p>
+
+        <div class="wish-card" aria-live="polite" aria-atomic="true">
+          <span class="wish-label">送给你的冬日祝福</span>
+          <p class="wish" id="wish">今年辛苦啦——愿你喜欢的事，都有进展；想见的人，都不太远。</p>
+        </div>
+
+        <form class="send-wish" id="send-wish-form">
+          <label for="custom-wish">也送出一句祝福</label>
+          <div class="send-wish-row">
+            <input id="custom-wish" name="wish" type="text" maxlength="80" autocomplete="off" placeholder="写下一句暖心的话" aria-describedby="send-wish-help send-wish-status" required>
+            <button class="control primary" type="submit">发送一句</button>
+          </div>
+          <p class="send-wish-help" id="send-wish-help">一次只发送一句；未加句号时会自动补上。</p>
+          <p class="send-wish-status" id="send-wish-status" aria-live="polite"></p>
+        </form>
+
+        <div class="controls" aria-label="圣诞树互动控制">
+          <button class="control primary" id="wish-button" type="button">
+            <span class="control-icon" aria-hidden="true">✧</span>
+            <span>收下一句祝福</span>
+          </button>
+          <button class="control" id="lights-button" type="button" aria-pressed="true">
+            <span class="control-icon" aria-hidden="true">✦</span>
+            <span>灯光：点亮</span>
+          </button>
+          <button class="control" id="decorations-button" type="button" aria-pressed="true">
+            <span class="control-icon" aria-hidden="true">❋</span>
+            <span>装饰：显示</span>
+          </button>
+        </div>
+        <p class="sr-only" id="voice-status" aria-live="polite"></p>
+        <div class="game-controls" aria-label="圣诞树小游戏">
+          <button class="control" id="spin-button" type="button" aria-pressed="false">
+            <span class="control-icon" aria-hidden="true">⟳</span>
+            <span>转一圈</span>
+          </button>
+          <button class="control" id="theme-button" type="button">
+            <span class="control-icon" aria-hidden="true">✺</span>
+            <span>换个配色</span>
+          </button>
+          <button class="control" id="snow-button" type="button">
+            <span class="control-icon" aria-hidden="true">❄</span>
+            <span>下一场雪</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="tree-scene" id="tree-scene">
+        <div class="night-landscape" aria-hidden="true">
+          <svg viewBox="0 0 500 560" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="landscape-fade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="white" stop-opacity="0"/>
+                <stop offset=".18" stop-color="white"/>
+                <stop offset=".82" stop-color="white"/>
+                <stop offset="1" stop-color="white" stop-opacity="0"/>
+              </linearGradient>
+              <mask id="landscape-mask">
+                <rect width="500" height="560" fill="url(#landscape-fade)"/>
+              </mask>
+              <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#35e4c4" stop-opacity="0"/>
+                <stop offset=".48" stop-color="#53f1c2" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#4bb9ff" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#41678d"/>
+                <stop offset="1" stop-color="#172c4c"/>
+              </linearGradient>
+              <filter id="aurora-soft"><feGaussianBlur stdDeviation="13"/></filter>
+            </defs>
+            <g mask="url(#landscape-mask)">
+              <path d="M-30 170C70 73 120 208 210 137S350 83 530 155" fill="none" stroke="url(#aurora)" stroke-width="57" opacity=".55" filter="url(#aurora-soft)"/>
+              <path d="M-30 181C68 99 128 218 222 151s171-64 300-2" fill="none" stroke="url(#aurora)" stroke-width="14" opacity=".56"/>
+              <g fill="#eaf4ff">
+                <circle cx="67" cy="93" r="1.5"/><circle cx="152" cy="67" r="1.2"/><circle cx="292" cy="89" r="1.4"/>
+                <circle cx="410" cy="74" r="1.6"/><circle cx="454" cy="164" r="1.2"/><circle cx="37" cy="233" r="1.1"/>
+                <circle cx="371" cy="227" r="1.2"/><circle cx="119" cy="193" r="1.3"/><circle cx="262" cy="205" r="1.1"/>
+              </g>
+              <path d="M-20 354 48 271l43 47 77-113 70 102 59-73 89 107 52-56 83 72v116H-20z" fill="url(#mountain)"/>
+              <path d="m48 271 29 38 14 9-22-5 12 17-28-20-26 16 15-22zm120-66 37 53 24 49-33-23-20 4-28-28-18 17 20-37zm129 29 37 49 34 41-35-15-26 15-18-32-18 14 18-39z" fill="#d5e7f5" opacity=".86"/>
+              <path d="M-10 392q70-59 132-4t130-2q75-61 151 3t122-11v106H-10z" fill="#142b49"/>
+              <g fill="#081a2b" opacity=".96">
+                <path d="m0 432 15-41 15 41h-8l13 22H-5l13-22zm35 16 13-34 13 34h-7l12 19H31l11-19zm62-22 17-47 17 47h-9l14 24H89l15-24zm79 13 14-38 14 38h-7l12 20h-37l11-20zm104-13 18-50 18 50h-9l15 25h-48l15-25zm92 17 14-39 14 39h-7l12 19h-38l12-19zm78-16 17-46 17 46h-9l14 24h-44l14-24z"/>
+              </g>
+              <path d="M0 484q85-14 166 4t166-2q80-15 168 1v73H0z" fill="#d4e4eb" opacity=".26"/>
+              <path d="M0 510q99-12 189 7t172-3q72-9 139-2v48H0z" fill="#9fc7d7" opacity=".12"/>
+            </g>
+          </svg>
+        </div>
+        <div class="tree-viewport" id="tree-viewport" role="group" tabindex="0" aria-label="可拖动旋转的立体圣诞树，挂有彩灯和彩球；聚焦后可使用左右方向键旋转">
+          <div class="tree-platform" aria-hidden="true"></div>
+          <canvas class="tree-canvas" id="tree-canvas" width="500" height="560" aria-hidden="true"></canvas>
+        </div>
+        <span class="scene-caption" aria-hidden="true">按住树拖动 · 转一转看看</span>
+      </div>
+    </main>
+
+    <footer>
+      <span>MADE WITH A LITTLE WARMTH</span>
+      <span class="footer-note">愿你平安，愿你快乐。</span>
+    </footer>
+  </div>
+
+  <script>
+    const wish = document.getElementById("wish");
+    const wishLabel = document.querySelector(".wish-label");
+    const wishButton = document.getElementById("wish-button");
+    const sendWishForm = document.getElementById("send-wish-form");
+    const customWishInput = document.getElementById("custom-wish");
+    const sendWishStatus = document.getElementById("send-wish-status");
+    const lightsButton = document.getElementById("lights-button");
+    const decorationsButton = document.getElementById("decorations-button");
+    const treeScene = document.getElementById("tree-scene");
+    const treeViewport = document.getElementById("tree-viewport");
+    const treeCanvas = document.getElementById("tree-canvas");
+    const treeContext = treeCanvas.getContext("2d");
+    const voiceStatus = document.getElementById("voice-status");
+    const musicButton = document.getElementById("music-button");
+    const wishes = [
+      "今年辛苦啦——愿你喜欢的事，都有进展；想见的人，都不太远。",
+      "新的一年不用一直满分，开心的时候多一点，就很好！",
+      "愿好运像奶茶加料，快乐准时到站，烦恼统统下线！",
+      "忙的时候有收获，闲下来的时候，也真的能放松。",
+      "每次出发都有底气，平凡的日子，也会突然闪闪发光。",
+      "圣诞快乐！愿热爱有回音，生活每天都有一点新鲜感。",
+      "想做的事慢慢做到，想去的地方都能抵达。",
+      "冬天有人一起过，春天也有新的期待。"
+    ];
+    const themes = ["classic", "ice", "berry"];
+    const ornamentPalettes = [
+      ["#d94c3e", "#f0c65e", "#75b5c3", "#eee7d4", "#b7474e"],
+      ["#7ec8dc", "#e4f2ee", "#74a9d2", "#d9c8ee", "#93d5c7"],
+      ["#ce6871", "#e7bb72", "#bc8aad", "#e9ded1", "#9d5b6d"]
+    ];
+    const needleColors = ["#092f24", "#10402b", "#175233", "#24663b", "#397649", "#58894f", "#84a45d"];
+    let lastWish = 0;
+    lastWish = Math.floor(Math.random() * wishes.length);
+    wish.textContent = wishes[lastWish];
+    let currentTheme = 0;
+    let rotation = -.3;
+    let dragging = false;
+    let previousPointerX = 0;
+    let spinEnabled = false;
+    let lightsVisible = true;
+    let decorationsVisible = true;
+    let frameTime = 0;
+    const branchStrokes = [];
+    const ornaments = [];
+    const bulbs = [];
+    const garlandPoints = [];
+    let audioContext;
+    let musicTimer;
+    let musicPlaying = false;
+    let musicBlocked = false;
+
+    function buildTree() {
+      let seed = 20261213;
+      const random = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      const addStroke = (a, b, color, width) => {
+        branchStrokes.push({ a, b, color, width, depth: 0 });
+      };
+
+      for (let level = 0; level < 18; level += 1) {
+        const progress = level / 17;
+        const y = 48 + progress * 338;
+        const maxRadius = 14 + progress * 148;
+        const branchCount = 7 + Math.round(progress * 10);
+        const droop = 12 + progress * 19;
+
+        for (let branch = 0; branch < branchCount; branch += 1) {
+          const angle = branch * Math.PI * 2 / branchCount + level * 2.399 + (random() - .5) * .16;
+          const branchLength = maxRadius * (.82 + random() * .18);
+          let previous = { x: 0, y, z: 0 };
+          for (let segment = 1; segment <= 4; segment += 1) {
+            const t = segment / 4;
+            const next = {
+              x: Math.cos(angle) * branchLength * t,
+              y: y + droop * t,
+              z: Math.sin(angle) * branchLength * t
+            };
+            addStroke(previous, next, "#17452d", 3.2 - progress * 1.5);
+            previous = next;
+          }
+
+          for (let node = 1; node <= 6; node += 1) {
+            const t = node / 6;
+            const centerRadius = branchLength * t;
+            const centerY = y + droop * t;
+            for (let needle = 0; needle < 6; needle += 1) {
+              const fan = (needle - 2.5) * .18 + (random() - .5) * .18;
+              const needleAngle = angle + fan;
+              const needleLength = (7 + random() * 13) * (1.04 - progress * .2);
+              const start = {
+                x: Math.cos(needleAngle) * centerRadius,
+                y: centerY + (random() - .5) * 3,
+                z: Math.sin(needleAngle) * centerRadius
+              };
+              const endAngle = needleAngle + (random() - .5) * .12;
+              const endRadius = centerRadius + needleLength;
+              const end = {
+                x: Math.cos(endAngle) * endRadius,
+                y: start.y + 2 + random() * 5,
+                z: Math.sin(endAngle) * endRadius
+              };
+              const color = needleColors[Math.floor(random() * needleColors.length)];
+              addStroke(start, end, color, .9 + random() * .85);
+            }
+          }
+        }
+      }
+
+      for (let ring = 0; ring < 6; ring += 1) {
+        const progress = ring / 5;
+        const y = 77 + progress * 278;
+        const radius = (20 + progress * 113) * (.8 + random() * .04);
+        const count = 4 + ring;
+        for (let index = 0; index < count; index += 1) {
+          const angle = index * Math.PI * 2 / count + ring * .93;
+          ornaments.push({
+            x: Math.cos(angle) * radius,
+            y: y + (random() - .5) * 10,
+            z: Math.sin(angle) * radius,
+            size: 4.5 + random() * 3.2,
+            color: random()
+          });
+        }
+      }
+
+      for (let index = 0; index <= 150; index += 1) {
+        const progress = index / 150;
+        const y = 63 + progress * 312;
+        const radius = 18 + progress * 119;
+        const angle = progress * Math.PI * 2 * 4.2;
+        const point = {
+          x: Math.cos(angle) * radius,
+          y,
+          z: Math.sin(angle) * radius
+        };
+        garlandPoints.push(point);
+        if (index % 5 === 0) bulbs.push({ ...point, phase: random() * Math.PI * 2 });
+      }
+      resizeTreeCanvas();
+    }
+
+    function resizeTreeCanvas() {
+      if (!treeContext) return;
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      treeCanvas.width = Math.round(500 * pixelRatio);
+      treeCanvas.height = Math.round(560 * pixelRatio);
+      treeContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    }
+
+    function projectPoint(point, cosine, sine) {
+      const x = point.x * cosine + point.z * sine;
+      const z = -point.x * sine + point.z * cosine;
+      const scale = 760 / (760 - z);
+      return { x: 250 + x * scale, y: 22 + point.y * scale, z, scale };
+    }
+
+    function drawWorldLine(context, first, second, color, width, cosine, sine) {
+      const a = projectPoint(first, cosine, sine);
+      const b = projectPoint(second, cosine, sine);
+      context.beginPath();
+      context.moveTo(a.x, a.y);
+      context.lineTo(b.x, b.y);
+      context.strokeStyle = color;
+      context.lineWidth = width * (a.scale + b.scale) / 2;
+      context.lineCap = "round";
+      context.stroke();
+    }
+
+    function drawStar(context, time) {
+      context.save();
+      context.translate(250, 34);
+      context.rotate(Math.sin(time * .0012) * .035);
+      context.shadowColor = "rgba(255, 201, 88, .95)";
+      context.shadowBlur = 28;
+      const gradient = context.createRadialGradient(-5, -7, 1, 0, 0, 22);
+      gradient.addColorStop(0, "#fffde6");
+      gradient.addColorStop(.38, "#ffe18a");
+      gradient.addColorStop(1, "#d99532");
+      context.fillStyle = gradient;
+      context.beginPath();
+      for (let point = 0; point < 10; point += 1) {
+        const angle = -Math.PI / 2 + point * Math.PI / 5;
+        const radius = point % 2 === 0 ? 20 : 8;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        if (point === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      }
+      context.closePath();
+      context.fill();
+      context.restore();
+    }
+
+    function drawGift(context, x, y, width, height, color, shade) {
+      const depth = width * .19;
+      context.save();
+      context.translate(x, y);
+      context.fillStyle = "rgba(4, 12, 24, .45)";
+      context.beginPath();
+      context.ellipse(0, 2, width * .62, 7, 0, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = color;
+      context.beginPath();
+      context.moveTo(-width / 2, -height);
+      context.lineTo(width / 2, -height);
+      context.lineTo(width / 2, 0);
+      context.lineTo(-width / 2, 0);
+      context.closePath();
+      context.fill();
+      context.fillStyle = shade;
+      context.beginPath();
+      context.moveTo(width / 2, -height);
+      context.lineTo(width / 2 + depth, -height - depth * .45);
+      context.lineTo(width / 2 + depth, -depth * .45);
+      context.lineTo(width / 2, 0);
+      context.closePath();
+      context.fill();
+      context.fillStyle = "rgba(255, 229, 161, .88)";
+      context.fillRect(-width * .08, -height, width * .16, height);
+      context.fillRect(-width / 2, -height * .62, width, height * .12);
+      context.fillStyle = "#f4d288";
+      context.beginPath();
+      context.ellipse(-4, -height - 3, 5, 3, -.55, 0, Math.PI * 2);
+      context.ellipse(4, -height - 3, 5, 3, .55, 0, Math.PI * 2);
+      context.fill();
+      context.restore();
+    }
+
+    function renderTree(time) {
+      if (!treeContext) return;
+      const context = treeContext;
+      const cosine = Math.cos(rotation);
+      const sine = Math.sin(rotation);
+      context.clearRect(0, 0, 500, 560);
+
+      context.save();
+      context.fillStyle = "rgba(4, 14, 26, .5)";
+      context.beginPath();
+      context.ellipse(250, 501, 145, 15, 0, 0, Math.PI * 2);
+      context.fill();
+
+      const trunkCorners = [
+        { x: -10, y: 373, z: -9 }, { x: 10, y: 373, z: -9 },
+        { x: 10, y: 447, z: -9 }, { x: -10, y: 447, z: -9 }
+      ].map((point) => projectPoint(point, cosine, sine));
+      const trunkGradient = context.createLinearGradient(235, 0, 266, 0);
+      trunkGradient.addColorStop(0, "#392b25");
+      trunkGradient.addColorStop(.45, "#946244");
+      trunkGradient.addColorStop(1, "#493127");
+      context.fillStyle = trunkGradient;
+      context.beginPath();
+      context.moveTo(trunkCorners[0].x, trunkCorners[0].y);
+      trunkCorners.slice(1).forEach((point) => context.lineTo(point.x, point.y));
+      context.closePath();
+      context.fill();
+      context.strokeStyle = "rgba(41, 28, 23, .6)";
+      context.lineWidth = 1;
+      for (let mark = -6; mark <= 6; mark += 4) {
+        const top = projectPoint({ x: mark, y: 378, z: 1 }, cosine, sine);
+        const bottom = projectPoint({ x: mark + 1, y: 442, z: 1 }, cosine, sine);
+        context.beginPath();
+        context.moveTo(top.x, top.y);
+        context.lineTo(bottom.x, bottom.y);
+        context.stroke();
+      }
+
+      branchStrokes.forEach((stroke) => {
+        stroke.depth = (stroke.a.x * -sine + stroke.a.z * cosine + stroke.b.x * -sine + stroke.b.z * cosine) / 2;
+      });
+      branchStrokes.sort((a, b) => a.depth - b.depth);
+      branchStrokes.forEach((stroke) => {
+        drawWorldLine(context, stroke.a, stroke.b, stroke.color, stroke.width, cosine, sine);
+      });
+
+      if (decorationsVisible) {
+        context.save();
+        context.beginPath();
+        garlandPoints.forEach((point, index) => {
+          const projected = projectPoint(point, cosine, sine);
+          if (index === 0) context.moveTo(projected.x, projected.y);
+          else context.lineTo(projected.x, projected.y);
+        });
+        context.strokeStyle = "rgba(244, 202, 117, .68)";
+        context.lineWidth = 1.7;
+        context.shadowColor = "rgba(255, 198, 102, .65)";
+        context.shadowBlur = 7;
+        context.stroke();
+        context.restore();
+
+        ornaments
+          .map((ornament) => ({ ornament, projected: projectPoint(ornament, cosine, sine) }))
+          .sort((a, b) => a.projected.z - b.projected.z)
+          .forEach(({ ornament, projected }) => {
+            const colors = ornamentPalettes[currentTheme];
+            const color = colors[Math.floor(ornament.color * colors.length)];
+            const size = ornament.size * projected.scale;
+            const gradient = context.createRadialGradient(
+              projected.x - size * .32, projected.y - size * .38, 1,
+              projected.x, projected.y, size
+            );
+            gradient.addColorStop(0, "#fff9e7");
+            gradient.addColorStop(.22, color);
+            gradient.addColorStop(.78, color);
+            gradient.addColorStop(1, "#302d34");
+            context.fillStyle = gradient;
+            context.shadowColor = color;
+            context.shadowBlur = 9;
+            context.beginPath();
+            context.arc(projected.x, projected.y, size, 0, Math.PI * 2);
+            context.fill();
+            context.shadowBlur = 0;
+            context.fillStyle = "rgba(255,255,255,.72)";
+            context.beginPath();
+            context.arc(projected.x - size * .32, projected.y - size * .34, size * .16, 0, Math.PI * 2);
+            context.fill();
+          });
+      }
+
+      if (lightsVisible) {
+        bulbs.forEach((bulb) => {
+          const projected = projectPoint(bulb, cosine, sine);
+          const glow = .5 + .5 * Math.sin(time * .004 + bulb.phase);
+          const radius = (2.1 + glow * 1.1) * projected.scale;
+          const gradient = context.createRadialGradient(projected.x, projected.y, 0, projected.x, projected.y, 11 * projected.scale);
+          gradient.addColorStop(0, `rgba(255, 251, 218, ${.95 * glow})`);
+          gradient.addColorStop(.24, `rgba(255, 212, 111, ${.7 * glow})`);
+          gradient.addColorStop(1, "rgba(255, 193, 91, 0)");
+          context.fillStyle = gradient;
+          context.beginPath();
+          context.arc(projected.x, projected.y, 11 * projected.scale, 0, Math.PI * 2);
+          context.fill();
+          context.fillStyle = "#fff1bd";
+          context.beginPath();
+          context.arc(projected.x, projected.y, radius, 0, Math.PI * 2);
+          context.fill();
+        });
+      }
+
+      drawGift(context, 116, 474, 42, 34, "#ae4147", "#772d39");
+      drawGift(context, 386, 468, 50, 42, "#477989", "#2e586d");
+      drawGift(context, 166, 493, 33, 25, "#c69b52", "#947143");
+      drawGift(context, 342, 491, 34, 28, "#9d3e48", "#6f2f3c");
+      drawStar(context, time);
+      context.restore();
+    }
+
+    function animateTree(time) {
+      if (time - frameTime > 33) {
+        if (spinEnabled) rotation += .00016 * (time - frameTime);
+        renderTree(time);
+        frameTime = time;
+      }
+      window.requestAnimationFrame(animateTree);
+    }
+
+    buildTree();
+    renderTree(0);
+    window.addEventListener("resize", resizeTreeCanvas);
+    window.requestAnimationFrame(animateTree);
+
+    wishButton.addEventListener("click", () => {
+      let nextWish = Math.floor(Math.random() * wishes.length);
+      if (wishes.length > 1 && nextWish === lastWish) {
+        nextWish = (nextWish + 1) % wishes.length;
+      }
+      lastWish = nextWish;
+      wish.textContent = wishes[nextWish];
+      wishLabel.textContent = "送给你的冬日祝福";
+      speakWhenReady(wishes[nextWish]);
+    });
+
+    customWishInput.addEventListener("input", () => {
+      customWishInput.setAttribute("aria-invalid", "false");
+      sendWishStatus.textContent = "";
+    });
+
+    sendWishForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const enteredWish = customWishInput.value.trim();
+      const sentenceBody = enteredWish.replace(/[.!。！？?]+$/u, "").trim();
+      if (!sentenceBody || /[.!。！？?]/u.test(sentenceBody)) {
+        customWishInput.setAttribute("aria-invalid", "true");
+        sendWishStatus.textContent = "请只写一句祝福，不要在句子中间加入句号或问号。";
+        customWishInput.focus();
+        return;
+      }
+
+      const sentence = /[.!。！？?]$/u.test(enteredWish) ? enteredWish : `${enteredWish}。`;
+      customWishInput.setAttribute("aria-invalid", "false");
+      wish.textContent = sentence;
+      wishLabel.textContent = "来自你的冬日祝福";
+      customWishInput.value = "";
+      speakWhenReady(sentence);
+
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({ text: sentence });
+          sendWishStatus.textContent = "这一句祝福已分享。";
+        } catch (error) {
+          sendWishStatus.textContent = error && error.name === "AbortError"
+            ? "祝福已留在卡片里，分享已取消。"
+            : "分享没有完成；祝福已留在卡片里。";
+        }
+      } else if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(sentence);
+          sendWishStatus.textContent = "这一句祝福已复制，可以粘贴发送。";
+        } catch {
+          sendWishStatus.textContent = "祝福已留在卡片里；此浏览器未允许复制，请手动复制卡片文字。";
+        }
+      } else {
+        sendWishStatus.textContent = "祝福已留在卡片里；请手动复制这句话发送。";
+      }
+    });
+
+    lightsButton.addEventListener("click", () => {
+      const lightsOn = lightsButton.getAttribute("aria-pressed") === "true";
+      lightsButton.setAttribute("aria-pressed", String(!lightsOn));
+      lightsButton.querySelector("span:last-child").textContent = `灯光：${lightsOn ? "熄灭" : "点亮"}`;
+      lightsVisible = !lightsOn;
+    });
+
+    decorationsButton.addEventListener("click", () => {
+      const decorationsOn = decorationsButton.getAttribute("aria-pressed") === "true";
+      decorationsButton.setAttribute("aria-pressed", String(!decorationsOn));
+      decorationsButton.querySelector("span:last-child").textContent = `装饰：${decorationsOn ? "隐藏" : "显示"}`;
+      decorationsVisible = !decorationsOn;
+    });
+
+    treeViewport.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      dragging = true;
+      previousPointerX = event.clientX;
+      spinEnabled = false;
+      treeScene.classList.remove("spinning");
+      document.getElementById("spin-button").setAttribute("aria-pressed", "false");
+      document.querySelector("#spin-button span:last-child").textContent = "转一圈";
+      treeViewport.setPointerCapture(event.pointerId);
+    });
+
+    treeViewport.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      rotation += (event.clientX - previousPointerX) * .006;
+      previousPointerX = event.clientX;
+    });
+
+    const stopDragging = () => { dragging = false; };
+    treeViewport.addEventListener("pointerup", stopDragging);
+    treeViewport.addEventListener("pointercancel", stopDragging);
+    treeViewport.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      rotation += event.key === "ArrowRight" ? .26 : -.26;
+    });
+
+    document.getElementById("spin-button").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const spinning = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", String(!spinning));
+      button.querySelector("span:last-child").textContent = spinning ? "转一圈" : "停止旋转";
+      spinEnabled = !spinning;
+      treeScene.classList.toggle("spinning", !spinning);
+    });
+
+    document.getElementById("theme-button").addEventListener("click", () => {
+      currentTheme = (currentTheme + 1) % themes.length;
+      treeScene.dataset.theme = themes[currentTheme];
+    });
+
+    document.getElementById("snow-button").addEventListener("click", () => {
+      const sky = document.getElementById("sky");
+      for (let index = 0; index < 34; index += 1) {
+        const flake = document.createElement("span");
+        flake.className = "snow burst";
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.opacity = `${.4 + Math.random() * .6}`;
+        flake.style.animationDuration = `${2.8 + Math.random() * 2.4}s`;
+        flake.style.animationDelay = `${Math.random() * .8}s`;
+        sky.appendChild(flake);
+        window.setTimeout(() => flake.remove(), 6000);
+      }
+    });
+
+    function getChineseVoices() {
+      if (!("speechSynthesis" in window)) return [];
+      return window.speechSynthesis.getVoices().filter((voice) => /^zh([_-]|$)/i.test(voice.lang));
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        voiceStatus.textContent = "这台设备暂不支持语音朗读。";
+        return false;
+      }
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "zh-CN";
+      utterance.rate = 1.01;
+      utterance.volume = 1;
+      const voices = getChineseVoices();
+      const femaleVoice = voices.find((voice) => /yaoyao|xiaoxiao|huihui|xiaoyi|tingting|zira|susan|jenny/i.test(voice.name));
+      if (!femaleVoice) {
+        voiceStatus.textContent = "这台设备暂时没有可用的中文女声音色。";
+        return false;
+      }
+      utterance.pitch = 1;
+      utterance.voice = femaleVoice;
+      utterance.onstart = () => {
+        voiceStatus.textContent = "正在朗读冬日祝福。";
+      };
+      utterance.onend = () => { voiceStatus.textContent = "祝福语音播放完成。"; };
+      utterance.onerror = () => { voiceStatus.textContent = "语音暂时无法播放，请检查设备的语音服务。"; };
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      return true;
+    }
+
+    let pendingVoiceTimeout;
+    let pendingVoiceHandler;
+    function speakWhenReady(text) {
+      if (!("speechSynthesis" in window)) {
+        speak(text);
+        return;
+      }
+      window.clearTimeout(pendingVoiceTimeout);
+      if (pendingVoiceHandler) {
+        window.speechSynthesis.removeEventListener("voiceschanged", pendingVoiceHandler);
+        pendingVoiceHandler = null;
+      }
+      if (getChineseVoices().length) {
+        speak(text);
+        return;
+      }
+      pendingVoiceHandler = () => {
+        if (!getChineseVoices().length) return;
+        window.speechSynthesis.removeEventListener("voiceschanged", pendingVoiceHandler);
+        pendingVoiceHandler = null;
+        window.clearTimeout(pendingVoiceTimeout);
+        speak(text);
+      };
+      window.speechSynthesis.addEventListener("voiceschanged", pendingVoiceHandler);
+      pendingVoiceTimeout = window.setTimeout(() => {
+        if (pendingVoiceHandler) {
+          window.speechSynthesis.removeEventListener("voiceschanged", pendingVoiceHandler);
+          pendingVoiceHandler = null;
+          voiceStatus.textContent = "没有检测到可用的中文女声音色。";
+        }
+      }, 3000);
+    }
+
+    speakWhenReady(wish.textContent);
+
+    function setMusicButton(playing, blocked) {
+      musicButton.setAttribute("aria-pressed", String(playing));
+      musicButton.querySelector("span:last-child").textContent = playing
+        ? "关闭音乐"
+        : blocked ? "点击开启音乐" : "开启音乐";
+    }
+
+    const carolFrequencies = { G4: 392, A4: 440, B4: 494, C5: 523, D5: 587, "F#5": 740, E5: 659 };
+    const carolNotes = [
+      ["G4", 1], ["C5", .5], ["C5", .5], ["D5", 1], ["C5", 1], ["B4", 1], ["A4", 2],
+      ["A4", 1], ["A4", .5], ["D5", .5], ["D5", 1], ["E5", 1], ["D5", 1], ["C5", 1], ["B4", 1], ["G4", 2],
+      ["G4", 1], ["E5", .5], ["E5", .5], ["F#5", 1], ["E5", 1], ["D5", 1], ["C5", 1], ["A4", 1], ["A4", .5], ["A4", .5],
+      ["A4", 1], ["B4", 1], ["C5", 1], ["C5", .5], ["C5", .5], ["D5", 1], ["B4", 1], ["G4", 2]
+    ];
+    const beatLength = .34;
+    let musicBus;
+
+    function playBell(frequency, startAt, duration, volume) {
+      [[1, 1], [2, .28], [3, .08]].forEach(([partial, level]) => {
+        const oscillator = audioContext.createOscillator();
+        const envelope = audioContext.createGain();
+        oscillator.type = partial === 3 ? "triangle" : "sine";
+        oscillator.frequency.value = frequency * partial;
+        envelope.gain.setValueAtTime(.0001, startAt);
+        envelope.gain.exponentialRampToValueAtTime(volume * level, startAt + .018);
+        envelope.gain.exponentialRampToValueAtTime(.0001, startAt + duration + .48);
+        oscillator.connect(envelope);
+        envelope.connect(musicBus);
+        oscillator.start(startAt);
+        oscillator.stop(startAt + duration + .5);
+      });
+    }
+
+    function playWarmBass(frequency, startAt, duration) {
+      const oscillator = audioContext.createOscillator();
+      const envelope = audioContext.createGain();
+      oscillator.type = "triangle";
+      oscillator.frequency.value = frequency;
+      envelope.gain.setValueAtTime(.0001, startAt);
+      envelope.gain.exponentialRampToValueAtTime(.012, startAt + .12);
+      envelope.gain.exponentialRampToValueAtTime(.0001, startAt + duration);
+      oscillator.connect(envelope);
+      envelope.connect(musicBus);
+      oscillator.start(startAt);
+      oscillator.stop(startAt + duration + .02);
+    }
+
+    function playMusicPhrase() {
+      if (!musicPlaying || !audioContext) return;
+      const startAt = audioContext.currentTime + .08;
+      let offset = 0;
+      carolNotes.forEach(([note, beats], index) => {
+        const duration = beats * beatLength;
+        const frequency = carolFrequencies[note];
+        playBell(frequency, startAt + offset, duration, .065);
+        if (index % 8 === 0) playWarmBass(frequency / 2, startAt + offset, duration * 4);
+        offset += duration + .025;
+      });
+      musicTimer = window.setTimeout(playMusicPhrase, offset * 1000 + 400);
+    }
+
+    async function startMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        setMusicButton(false, false);
+        return;
+      }
+      try {
+        audioContext ||= new AudioContextClass();
+        await audioContext.resume();
+        if (!musicBus) {
+          musicBus = audioContext.createGain();
+          musicBus.gain.value = .62;
+          musicBus.connect(audioContext.destination);
+        }
+        musicBlocked = false;
+        musicPlaying = true;
+        setMusicButton(true, false);
+        playMusicPhrase();
+      } catch {
+        musicPlaying = false;
+        musicBlocked = true;
+        setMusicButton(false, true);
+      }
+    }
+
+    async function stopMusic() {
+      musicPlaying = false;
+      musicBlocked = false;
+      window.clearTimeout(musicTimer);
+      if (audioContext && audioContext.state === "running") await audioContext.suspend();
+      setMusicButton(false, false);
+    }
+
+    musicButton.addEventListener("click", () => {
+      if (musicPlaying) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    });
+
+    const startMusicOnGesture = (event) => {
+      if (musicBlocked && !event.target.closest("#music-button")) startMusic();
+    };
+    document.addEventListener("pointerdown", startMusicOnGesture, true);
+    document.addEventListener("keydown", startMusicOnGesture, true);
+    startMusic();
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const sky = document.getElementById("sky");
+      for (let i = 0; i < 32; i += 1) {
+        const flake = document.createElement("span");
+        flake.className = "snow";
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.opacity = `${0.25 + Math.random() * 0.65}`;
+        flake.style.animationDuration = `${9 + Math.random() * 15}s`;
+        flake.style.animationDelay = `${Math.random() * -20}s`;
+        flake.style.transform = `scale(${0.45 + Math.random() * 0.85})`;
+        sky.appendChild(flake);
+      }
+    }
+  </script>
+</body>
+</html>
