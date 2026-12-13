@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10172b">
   <meta name="description" content="一棵为你点亮的圣诞树，愿这个冬天温暖而闪亮。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="冬日来信 · 圣诞树">
+  <meta property="og:description" content="点亮一棵圣诞树，收下一句冬日祝福。">
+  <meta property="og:url" content="https://lo2576.github.io/christmas-tree-site/">
+  <meta property="og:image" content="https://lo2576.github.io/christmas-tree-site/share-preview.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="冬日来信 · 圣诞树">
+  <meta name="twitter:description" content="点亮一棵圣诞树，收下一句冬日祝福。">
+  <meta name="twitter:image" content="https://lo2576.github.io/christmas-tree-site/share-preview.svg">
   <title>冬日来信 · 圣诞树</title>
   <style>
     :root {
@@ -212,6 +224,18 @@
       line-height: 1.6;
     }
 
+    .countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: #d7dce5;
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    .countdown strong { color: var(--gold); font-weight: 600; }
+
     .send-wish {
       max-width: 390px;
       margin: 22px 0 25px;
@@ -256,6 +280,104 @@
     }
 
     .send-wish-status:empty { display: none; }
+
+    .share-card {
+      max-width: 390px;
+      margin: 22px 0 22px;
+      padding: 16px;
+      border: 1px solid rgba(220, 228, 238, .13);
+      border-radius: 14px;
+      background: rgba(255,255,255,.035);
+      text-align: left;
+    }
+
+    .share-card-title {
+      margin: 0 0 11px;
+      color: #d6bd82;
+      font-size: 11px;
+      letter-spacing: .12em;
+    }
+
+    .share-card input {
+      width: 100%;
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid rgba(220, 228, 238, .2);
+      border-radius: 9px;
+      color: #f1eee5;
+      background: rgba(255,255,255,.045);
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .share-card input:focus-visible,
+    .setting-range:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .share-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .share-card-actions .control { min-height: 38px; padding: 0 12px; }
+
+    .share-status {
+      min-height: 17px;
+      margin: 9px 0 0;
+      color: #aeb8c7;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .share-qr {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: 14px;
+      color: #b7c1ce;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .share-qr canvas {
+      width: 76px;
+      height: 76px;
+      padding: 4px;
+      border-radius: 7px;
+      background: #fff;
+      image-rendering: pixelated;
+    }
+
+    .share-qr a { color: var(--gold); }
+    .share-qr a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    .settings {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-top: 12px;
+    }
+
+    .volume-setting {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #b6bfd1;
+      font-size: 11px;
+    }
+
+    .setting-range {
+      width: 92px;
+      accent-color: #e6c574;
+      cursor: pointer;
+    }
+
+    .settings .control { min-height: 36px; padding: 0 11px; font-size: 11px; }
 
     .controls {
       display: flex;
@@ -405,6 +527,20 @@
       font-size: 11px;
     }
 
+    .control:disabled {
+      cursor: not-allowed;
+      opacity: .48;
+      transform: none;
+    }
+
+    .tree-help {
+      min-height: 18px;
+      margin: 10px 0 0;
+      color: #aab8c7;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -448,8 +584,13 @@
       h1 { font-size: clamp(38px, 10vw, 53px); }
       .intro { margin: 13px auto 18px; font-size: 13px; }
       .wish-card { min-height: 70px; margin: 0 auto 18px; text-align: left; }
+      .countdown { justify-content: center; margin-bottom: 12px; }
       .controls { justify-content: center; }
       .control { min-height: 41px; padding: 0 13px; }
+      .share-card { margin: 18px auto; }
+      .share-card-actions { justify-content: center; }
+      .share-qr { justify-content: center; text-align: left; }
+      .settings { justify-content: center; }
       .tree-scene {
         grid-row: 1;
         min-height: 0;
@@ -476,14 +617,23 @@
       footer { font-size: 9px; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-      .snow { display: none; }
+    .reduce-motion *,
+    .reduce-motion *::before,
+    .reduce-motion *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+
+    .reduce-motion .snow { display: none !important; }
+
+    .tree-scene[data-theme="ice"]::before {
+      background: radial-gradient(circle, rgba(142, 222, 237, .2), rgba(56, 103, 137, .18) 38%, transparent 70%);
+    }
+
+    .tree-scene[data-theme="berry"]::before {
+      background: radial-gradient(circle, rgba(233, 147, 161, .18), rgba(125, 62, 91, .16) 38%, transparent 70%);
     }
   </style>
 </head>
@@ -507,6 +657,7 @@
         <p class="eyebrow">A little christmas magic</p>
         <h1 id="page-title">把冬天，<span>点亮一点。</span></h1>
         <p class="intro">雪落下来的时候，记得给自己留一份温柔。<br>愿眼前的灯火，也照亮你心里的小小愿望。</p>
+        <p class="countdown" id="countdown"></p>
 
         <div class="wish-card" aria-live="polite" aria-atomic="true">
           <span class="wish-label">送给你的冬日祝福</span>
@@ -519,9 +670,25 @@
             <input id="custom-wish" name="wish" type="text" maxlength="80" autocomplete="off" placeholder="写下一句暖心的话" aria-describedby="send-wish-help send-wish-status" required>
             <button class="control primary" type="submit">发送一句</button>
           </div>
-          <p class="send-wish-help" id="send-wish-help">一次只发送一句；未加句号时会自动补上。</p>
+          <p class="send-wish-help" id="send-wish-help">每个浏览器只能送出一次；未加句号时会自动补上。</p>
           <p class="send-wish-status" id="send-wish-status" aria-live="polite"></p>
         </form>
+
+        <section class="share-card" aria-labelledby="share-card-title">
+          <h2 class="share-card-title" id="share-card-title">做一张专属祝福卡</h2>
+          <label class="sr-only" for="recipient-name">祝福送给谁（可不填）</label>
+          <input id="recipient-name" type="text" maxlength="20" autocomplete="off" placeholder="写下收件人的名字（可选）">
+          <p class="share-status" id="share-preview"></p>
+          <div class="share-card-actions">
+            <button class="control primary" id="download-card-button" type="button">下载贺卡</button>
+            <button class="control" id="share-card-button" type="button">分享贺卡</button>
+          </div>
+          <p class="share-status" id="share-status" aria-live="polite"></p>
+          <div class="share-qr">
+            <canvas id="share-qr" width="160" height="160" role="img" aria-label="圣诞树网页二维码"></canvas>
+            <span>用手机相机扫码，<br>或打开 <a href="https://lo2576.github.io/christmas-tree-site/">网页链接</a> 分享给朋友</span>
+          </div>
+        </section>
 
         <div class="controls" aria-label="圣诞树互动控制">
           <button class="control primary" id="wish-button" type="button">
@@ -551,7 +718,25 @@
             <span class="control-icon" aria-hidden="true">❄</span>
             <span>下一场雪</span>
           </button>
+          <button class="control" id="gift-button" type="button">
+            <span class="control-icon" aria-hidden="true">🎁</span>
+            <span>拆开惊喜</span>
+          </button>
+          <button class="control" id="clear-ornaments-button" type="button" disabled>
+            <span class="control-icon" aria-hidden="true">↶</span>
+            <span>清空新挂饰</span>
+          </button>
         </div>
+        <div class="settings" aria-label="播放与动画设置">
+          <label class="volume-setting" for="music-volume">
+            <span>音乐音量</span>
+            <input class="setting-range" id="music-volume" type="range" min="0" max="100" value="35">
+          </label>
+          <button class="control" id="motion-button" type="button" aria-pressed="false">
+            <span>减少动画：关闭</span>
+          </button>
+        </div>
+        <p class="tree-help" id="tree-help" aria-live="polite">点击树枝挂彩球；拖动旋转，聚焦后可用方向键旋转、回车挂彩球。</p>
       </section>
 
       <div class="tree-scene" id="tree-scene">
@@ -597,11 +782,11 @@
             </g>
           </svg>
         </div>
-        <div class="tree-viewport" id="tree-viewport" role="group" tabindex="0" aria-label="可拖动旋转的立体圣诞树，挂有彩灯和彩球；聚焦后可使用左右方向键旋转">
+        <div class="tree-viewport" id="tree-viewport" role="group" tabindex="0" aria-label="可交互的立体圣诞树；点击树枝或按回车挂彩球，拖动或按左右方向键旋转">
           <div class="tree-platform" aria-hidden="true"></div>
           <canvas class="tree-canvas" id="tree-canvas" width="500" height="560" aria-hidden="true"></canvas>
         </div>
-        <span class="scene-caption" aria-hidden="true">按住树拖动 · 转一转看看</span>
+        <span class="scene-caption" aria-hidden="true">点击树枝挂彩球 · 拖动旋转</span>
       </div>
     </main>
 
@@ -617,9 +802,33 @@
     const wishButton = document.getElementById("wish-button");
     const sendWishForm = document.getElementById("send-wish-form");
     const customWishInput = document.getElementById("custom-wish");
+    const sendWishButton = sendWishForm.querySelector('button[type="submit"]');
     const sendWishStatus = document.getElementById("send-wish-status");
+    const recipientNameInput = document.getElementById("recipient-name");
+    const sharePreview = document.getElementById("share-preview");
+    const shareStatus = document.getElementById("share-status");
+    const qrCanvas = document.getElementById("share-qr");
+    const musicVolume = document.getElementById("music-volume");
+    const motionButton = document.getElementById("motion-button");
+    const publicSiteUrl = "https://lo2576.github.io/christmas-tree-site/";
+    const sentWishStorageKey = "winter-letter:custom-wish-sent";
+    const reducedMotionStorageKey = "winter-letter:reduce-motion";
+    let wishAlreadySent = false;
+    let wishSendStorageAvailable = true;
+    try {
+      wishAlreadySent = window.localStorage.getItem(sentWishStorageKey) === "1";
+    } catch {
+      wishSendStorageAvailable = false;
+    }
+    if (wishAlreadySent) {
+      customWishInput.disabled = true;
+      sendWishButton.disabled = true;
+      sendWishStatus.textContent = "这台设备已经送出过祝福；每个浏览器只能送出一次。";
+    }
     const lightsButton = document.getElementById("lights-button");
     const decorationsButton = document.getElementById("decorations-button");
+    const clearOrnamentsButton = document.getElementById("clear-ornaments-button");
+    const treeHelp = document.getElementById("tree-help");
     const treeScene = document.getElementById("tree-scene");
     const treeViewport = document.getElementById("tree-viewport");
     const treeCanvas = document.getElementById("tree-canvas");
@@ -636,6 +845,12 @@
       "想做的事慢慢做到，想去的地方都能抵达。",
       "冬天有人一起过，春天也有新的期待。"
     ];
+    const giftWishes = [
+      "愿你今天拆开的每个小惊喜，都刚好是你喜欢的。🎁",
+      "给你一份看不见的礼物：接下来的一周，好事排队来。🎁",
+      "恭喜解锁隐藏款好运，愿你的新年从此顺风顺水。🎁",
+      "这份礼物不需要回礼，只希望你记得好好照顾自己。🎁"
+    ];
     const themes = ["classic", "ice", "berry"];
     const ornamentPalettes = [
       ["#d94c3e", "#f0c65e", "#75b5c3", "#eee7d4", "#b7474e"],
@@ -650,18 +865,314 @@
     let rotation = -.3;
     let dragging = false;
     let previousPointerX = 0;
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+    let pointerMoved = false;
     let spinEnabled = false;
     let lightsVisible = true;
     let decorationsVisible = true;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reducedMotion = motionPreference.matches;
+    try {
+      const savedMotionPreference = window.localStorage.getItem(reducedMotionStorageKey);
+      if (savedMotionPreference !== null) reducedMotion = savedMotionPreference === "1";
+    } catch {
+      // The OS motion preference remains available when storage is disabled.
+    }
+    if (reducedMotion) document.body.classList.add("reduce-motion");
+    motionButton.setAttribute("aria-pressed", String(reducedMotion));
+    motionButton.querySelector("span").textContent = `减少动画：${reducedMotion ? "开启" : "关闭"}`;
+    document.getElementById("spin-button").disabled = reducedMotion;
+    document.getElementById("snow-button").disabled = reducedMotion;
     let frameTime = 0;
     const branchStrokes = [];
     const ornaments = [];
+    const customOrnaments = [];
     const bulbs = [];
     const garlandPoints = [];
     let audioContext;
     let musicTimer;
     let musicPlaying = false;
     let musicBlocked = false;
+
+    function updateCountdown() {
+      const now = new Date();
+      const isChristmas = now.getMonth() === 11 && now.getDate() === 25;
+      let target = new Date(now.getFullYear(), 11, 25, 23, 59, 59);
+      if (now > target) target = new Date(now.getFullYear() + 1, 11, 25, 23, 59, 59);
+      const remaining = Math.max(0, target.getTime() - now.getTime());
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor(remaining / 3600000) % 24;
+      const minutes = Math.floor(remaining / 60000) % 60;
+      const countdown = document.getElementById("countdown");
+      if (isChristmas) {
+        countdown.textContent = "今天就是圣诞节，愿你快乐。";
+        return;
+      }
+      countdown.replaceChildren(document.createTextNode("距离圣诞节还有 "));
+      const timeLeft = document.createElement("strong");
+      timeLeft.textContent = `${days} 天 ${hours} 小时 ${minutes} 分`;
+      countdown.appendChild(timeLeft);
+    }
+
+    function updateSharePreview() {
+      const recipient = recipientNameInput.value.trim();
+      sharePreview.textContent = recipient
+        ? `${recipient}，${wish.textContent}`
+        : wish.textContent;
+    }
+
+    function appendQrBits(bits, value, length) {
+      for (let bit = length - 1; bit >= 0; bit -= 1) bits.push((value >>> bit) & 1);
+    }
+
+    function multiplyQrField(left, right) {
+      let product = 0;
+      while (right) {
+        if (right & 1) product ^= left;
+        left <<= 1;
+        if (left & 0x100) left ^= 0x11d;
+        right >>>= 1;
+      }
+      return product;
+    }
+
+    function createQrMatrix(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      if (bytes.length > 53) throw new Error("二维码文本超过当前编码容量。");
+      const bits = [];
+      appendQrBits(bits, 0b0100, 4);
+      appendQrBits(bits, bytes.length, 8);
+      bytes.forEach((byte) => appendQrBits(bits, byte, 8));
+      for (let count = 0; count < Math.min(4, 440 - bits.length); count += 1) bits.push(0);
+      while (bits.length % 8) bits.push(0);
+
+      const dataCodewords = [];
+      for (let index = 0; index < bits.length; index += 8) {
+        dataCodewords.push(bits.slice(index, index + 8).reduce((value, bit) => (value << 1) | bit, 0));
+      }
+      for (let pad = 0; dataCodewords.length < 55; pad += 1) {
+        dataCodewords.push(pad % 2 === 0 ? 0xec : 0x11);
+      }
+
+      let generator = [1];
+      let root = 1;
+      for (let index = 0; index < 15; index += 1) {
+        const next = new Array(generator.length + 1).fill(0);
+        generator.forEach((coefficient, position) => {
+          next[position] ^= coefficient;
+          next[position + 1] ^= multiplyQrField(coefficient, root);
+        });
+        generator = next;
+        root = multiplyQrField(root, 2);
+      }
+      const remainder = dataCodewords.concat(new Array(15).fill(0));
+      for (let index = 0; index < dataCodewords.length; index += 1) {
+        const factor = remainder[index];
+        generator.forEach((coefficient, offset) => {
+          remainder[index + offset] ^= multiplyQrField(coefficient, factor);
+        });
+      }
+      const codewords = dataCodewords.concat(remainder.slice(-15));
+
+      const size = 29;
+      const matrix = Array.from({ length: size }, () => new Array(size).fill(false));
+      const reserved = Array.from({ length: size }, () => new Array(size).fill(false));
+      const setFunction = (x, y, dark) => {
+        if (x < 0 || y < 0 || x >= size || y >= size) return;
+        matrix[y][x] = dark;
+        reserved[y][x] = true;
+      };
+      const addFinder = (centerX, centerY) => {
+        for (let dy = -1; dy <= 7; dy += 1) {
+          for (let dx = -1; dx <= 7; dx += 1) {
+            const x = centerX + dx;
+            const y = centerY + dy;
+            const within = dx >= 0 && dx <= 6 && dy >= 0 && dy <= 6;
+            const edge = dx === 0 || dx === 6 || dy === 0 || dy === 6;
+            const center = dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4;
+            setFunction(x, y, within && (edge || center));
+          }
+        }
+      };
+      addFinder(3, 3);
+      addFinder(size - 4, 3);
+      addFinder(3, size - 4);
+
+      for (let index = 8; index < size - 8; index += 1) {
+        if (!reserved[6][index]) setFunction(index, 6, index % 2 === 0);
+        if (!reserved[index][6]) setFunction(6, index, index % 2 === 0);
+      }
+      for (let dy = -2; dy <= 2; dy += 1) {
+        for (let dx = -2; dx <= 2; dx += 1) {
+          setFunction(22 + dx, 22 + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+        }
+      }
+
+      for (let index = 0; index <= 5; index += 1) setFunction(8, index, false);
+      setFunction(8, 7, false);
+      setFunction(8, 8, false);
+      setFunction(7, 8, false);
+      for (let index = 9; index < 15; index += 1) setFunction(14 - index, 8, false);
+      for (let index = 0; index < 8; index += 1) setFunction(size - 1 - index, 8, false);
+      for (let index = 8; index < 15; index += 1) setFunction(8, size - 15 + index, false);
+      setFunction(8, size - 8, true);
+
+      let bitIndex = 0;
+      let upward = true;
+      for (let right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let vertical = 0; vertical < size; vertical += 1) {
+          const y = upward ? size - 1 - vertical : vertical;
+          for (let offset = 0; offset < 2; offset += 1) {
+            const x = right - offset;
+            if (reserved[y][x]) continue;
+            const bit = bitIndex < codewords.length * 8
+              ? (codewords[bitIndex >>> 3] >>> (7 - (bitIndex & 7))) & 1
+              : 0;
+            matrix[y][x] = Boolean(bit ^ (((x + y) % 2 === 0) ? 1 : 0));
+            bitIndex += 1;
+          }
+        }
+        upward = !upward;
+      }
+
+      let format = (0b01 << 3);
+      let formatRemainder = format << 10;
+      for (let bit = 14; bit >= 10; bit -= 1) {
+        if ((formatRemainder >>> bit) & 1) formatRemainder ^= 0x537 << (bit - 10);
+      }
+      format = ((format << 10) | formatRemainder) ^ 0x5412;
+      const formatBit = (index) => ((format >>> index) & 1) !== 0;
+      for (let index = 0; index <= 5; index += 1) setFunction(8, index, formatBit(index));
+      setFunction(8, 7, formatBit(6));
+      setFunction(8, 8, formatBit(7));
+      setFunction(7, 8, formatBit(8));
+      for (let index = 9; index < 15; index += 1) setFunction(14 - index, 8, formatBit(index));
+      for (let index = 0; index < 8; index += 1) setFunction(size - 1 - index, 8, formatBit(index));
+      for (let index = 8; index < 15; index += 1) setFunction(8, size - 15 + index, formatBit(index));
+      setFunction(8, size - 8, true);
+      return matrix;
+    }
+
+    function drawQrCode(canvas, text) {
+      const matrix = createQrMatrix(text);
+      const context = canvas.getContext("2d");
+      const scale = canvas.width / (matrix.length + 8);
+      context.fillStyle = "#fff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = "#132b2c";
+      matrix.forEach((row, y) => row.forEach((dark, x) => {
+        if (dark) context.fillRect((x + 4) * scale, (y + 4) * scale, scale + .2, scale + .2);
+      }));
+    }
+
+    function buildShareCard() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const context = canvas.getContext("2d");
+      const background = context.createLinearGradient(0, 0, 1080, 1350);
+      background.addColorStop(0, "#111a31");
+      background.addColorStop(1, "#18383a");
+      context.fillStyle = background;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+
+      const glow = context.createRadialGradient(540, 535, 60, 540, 535, 490);
+      glow.addColorStop(0, "rgba(245,215,142,.2)");
+      glow.addColorStop(1, "rgba(245,215,142,0)");
+      context.fillStyle = glow;
+      context.fillRect(0, 80, 1080, 930);
+
+      context.fillStyle = "rgba(255,247,218,.75)";
+      for (let index = 0; index < 90; index += 1) {
+        const x = (index * 197 + 71) % 1080;
+        const y = (index * 311 + 29) % 990;
+        context.globalAlpha = .25 + ((index * 13) % 70) / 100;
+        context.beginPath();
+        context.arc(x, y, index % 9 === 0 ? 2.4 : 1.2, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.globalAlpha = 1;
+
+      context.textAlign = "center";
+      context.fillStyle = "#f5d78e";
+      context.font = "600 24px 'Segoe UI','Microsoft YaHei',sans-serif";
+      context.fillText("A LITTLE CHRISTMAS MAGIC", 540, 90);
+      context.fillStyle = "#f7f3e8";
+      context.font = "400 54px 'Songti SC','Microsoft YaHei',serif";
+      context.fillText("冬日来信", 540, 158);
+      context.drawImage(treeCanvas, 190, 185, 700, 785);
+
+      context.fillStyle = "rgba(10,18,31,.74)";
+      context.beginPath();
+      context.moveTo(100, 948);
+      context.arcTo(1008, 948, 1008, 976, 28);
+      context.arcTo(1008, 1178, 980, 1178, 28);
+      context.arcTo(72, 1178, 72, 1150, 28);
+      context.arcTo(72, 948, 100, 948, 28);
+      context.closePath();
+      context.fill();
+      const recipient = recipientNameInput.value.trim();
+      context.fillStyle = "#f5d78e";
+      context.font = "500 24px 'Segoe UI','Microsoft YaHei',sans-serif";
+      context.fillText(recipient ? `送给 ${recipient}` : "送给你", 540, 1000);
+      context.fillStyle = "#f7f3e8";
+      context.font = "400 30px 'Songti SC','Microsoft YaHei',serif";
+      const message = recipient ? `${recipient}，${wish.textContent}` : wish.textContent;
+      const characters = Array.from(message);
+      const lines = [];
+      let line = "";
+      characters.forEach((character) => {
+        const candidate = line + character;
+        if (context.measureText(candidate).width > 800 && line) {
+          lines.push(line);
+          line = character;
+        } else {
+          line = candidate;
+        }
+      });
+      if (line) lines.push(line);
+      if (lines.length > 3) lines[2] = `${Array.from(lines[2]).slice(0, 25).join("")}…`;
+      lines.slice(0, 3).forEach((text, index) => context.fillText(text, 540, 1054 + index * 42));
+      context.drawImage(qrCanvas, 854, 1190, 112, 112);
+      context.textAlign = "left";
+      context.fillStyle = "#c1c9d6";
+      context.font = "400 16px 'Segoe UI','Microsoft YaHei',sans-serif";
+      context.fillText("扫码收下冬日祝福", 74, 1248);
+      context.fillStyle = "#f5d78e";
+      context.fillText("愿你平安，愿你快乐。", 74, 1285);
+      return canvas;
+    }
+
+    function createShareCardBlob() {
+      return new Promise((resolve, reject) => {
+        try {
+          buildShareCard().toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error("贺卡图片生成失败。"));
+          }, "image/png");
+        } catch (error) {
+          reject(error);
+        }
+      });
+    }
+
+    function downloadBlob(blob) {
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = "冬日来信-祝福贺卡.png";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 60000);
+    updateSharePreview();
+    drawQrCode(qrCanvas, publicSiteUrl);
 
     function buildTree() {
       let seed = 20261213;
@@ -903,7 +1414,7 @@
         context.stroke();
         context.restore();
 
-        ornaments
+        ornaments.concat(customOrnaments)
           .map((ornament) => ({ ornament, projected: projectPoint(ornament, cosine, sine) }))
           .sort((a, b) => a.projected.z - b.projected.z)
           .forEach(({ ornament, projected }) => {
@@ -961,6 +1472,10 @@
     }
 
     function animateTree(time) {
+      if (reducedMotion) {
+        renderTree(0);
+        return;
+      }
       if (time - frameTime > 33) {
         if (spinEnabled) rotation += .00016 * (time - frameTime);
         renderTree(time);
@@ -982,16 +1497,45 @@
       lastWish = nextWish;
       wish.textContent = wishes[nextWish];
       wishLabel.textContent = "送给你的冬日祝福";
+      updateSharePreview();
       speakWhenReady(wishes[nextWish]);
     });
+
+    recipientNameInput.addEventListener("input", updateSharePreview);
+
+    function openGiftSurprise() {
+      const surprise = giftWishes[Math.floor(Math.random() * giftWishes.length)];
+      wish.textContent = surprise;
+      wishLabel.textContent = "礼物盒里的小惊喜";
+      updateSharePreview();
+      treeHelp.textContent = surprise;
+      speakWhenReady(surprise);
+    }
+
+    document.getElementById("gift-button").addEventListener("click", openGiftSurprise);
 
     customWishInput.addEventListener("input", () => {
       customWishInput.setAttribute("aria-invalid", "false");
       sendWishStatus.textContent = "";
     });
 
+    function lockWishSending() {
+      wishAlreadySent = true;
+      customWishInput.disabled = true;
+      sendWishButton.disabled = true;
+      if (!wishSendStorageAvailable) return false;
+      try {
+        window.localStorage.setItem(sentWishStorageKey, "1");
+        return true;
+      } catch {
+        wishSendStorageAvailable = false;
+        return false;
+      }
+    }
+
     sendWishForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (wishAlreadySent) return;
       const enteredWish = customWishInput.value.trim();
       const sentenceBody = enteredWish.replace(/[.!。！？?]+$/u, "").trim();
       if (!sentenceBody || /[.!。！？?]/u.test(sentenceBody)) {
@@ -1005,27 +1549,71 @@
       customWishInput.setAttribute("aria-invalid", "false");
       wish.textContent = sentence;
       wishLabel.textContent = "来自你的冬日祝福";
+      updateSharePreview();
       customWishInput.value = "";
       speakWhenReady(sentence);
+      const restrictionPersisted = lockWishSending();
+      const storageNote = restrictionPersisted ? "" : " 刷新后此限制可能无法保留。";
 
       if (typeof navigator.share === "function") {
         try {
           await navigator.share({ text: sentence });
-          sendWishStatus.textContent = "这一句祝福已分享。";
+          sendWishStatus.textContent = `祝福已分享；这是此浏览器唯一一次。${storageNote}`;
         } catch (error) {
           sendWishStatus.textContent = error && error.name === "AbortError"
-            ? "祝福已留在卡片里，分享已取消。"
-            : "分享没有完成；祝福已留在卡片里。";
+            ? `分享已取消，但此浏览器的唯一发送机会已用完；祝福仍留在卡片里。${storageNote}`
+            : `分享没有完成；此浏览器的唯一发送机会已用完，祝福仍留在卡片里。${storageNote}`;
         }
       } else if (navigator.clipboard && window.isSecureContext) {
         try {
           await navigator.clipboard.writeText(sentence);
-          sendWishStatus.textContent = "这一句祝福已复制，可以粘贴发送。";
+          sendWishStatus.textContent = `祝福已复制；这是此浏览器唯一一次，粘贴后即可发送。${storageNote}`;
         } catch {
-          sendWishStatus.textContent = "祝福已留在卡片里；此浏览器未允许复制，请手动复制卡片文字。";
+          sendWishStatus.textContent = `祝福已留在卡片里；请手动复制卡片文字发送。${storageNote}`;
         }
       } else {
-        sendWishStatus.textContent = "祝福已留在卡片里；请手动复制这句话发送。";
+        sendWishStatus.textContent = `祝福已留在卡片里；请手动复制这句话发送。${storageNote}`;
+      }
+    });
+
+    document.getElementById("download-card-button").addEventListener("click", async () => {
+      shareStatus.textContent = "正在生成你的贺卡……";
+      try {
+        const blob = await createShareCardBlob();
+        downloadBlob(blob);
+        shareStatus.textContent = "贺卡已下载，可以保存或转发给朋友。";
+      } catch (error) {
+        shareStatus.textContent = error instanceof Error ? error.message : "贺卡生成失败，请重试。";
+      }
+    });
+
+    document.getElementById("share-card-button").addEventListener("click", async () => {
+      shareStatus.textContent = "正在准备分享……";
+      try {
+        const blob = await createShareCardBlob();
+        const file = new File([blob], "冬日来信-祝福贺卡.png", { type: "image/png" });
+        const shareUrl = window.location.protocol === "file:"
+          ? publicSiteUrl
+          : window.location.href.split("#")[0];
+        const shareText = `${recipientNameInput.value.trim()
+          ? `送给${recipientNameInput.value.trim()}：`
+          : ""}${wish.textContent}`;
+        if (typeof navigator.share === "function") {
+          if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: "冬日来信", text: shareText });
+            shareStatus.textContent = "贺卡已分享。";
+          } else {
+            await navigator.share({ title: "冬日来信 · 圣诞树", text: shareText, url: shareUrl });
+            shareStatus.textContent = "分享链接已发送；也可以下载贺卡图片一起分享。";
+          }
+        } else {
+          downloadBlob(blob);
+          shareStatus.textContent = "此浏览器不支持直接分享，贺卡已下载，分享给朋友即可。";
+        }
+      } catch (error) {
+        shareStatus.textContent = error && error.name === "AbortError"
+          ? "已取消分享，贺卡内容没有丢失。"
+          : error instanceof Error ? error.message : "分享失败，请稍后重试。";
       }
     });
 
@@ -1043,27 +1631,99 @@
       decorationsVisible = !decorationsOn;
     });
 
+    function getCanvasPoint(clientX, clientY) {
+      const bounds = treeCanvas.getBoundingClientRect();
+      return {
+        x: (clientX - bounds.left) * 500 / bounds.width,
+        y: (clientY - bounds.top) * 560 / bounds.height
+      };
+    }
+
+    function giftWasClicked(clientX, clientY) {
+      const point = getCanvasPoint(clientX, clientY);
+      const giftBounds = [
+        { left: 91, right: 141, top: 430, bottom: 483 },
+        { left: 350, right: 430, top: 416, bottom: 478 },
+        { left: 143, right: 188, top: 456, bottom: 506 },
+        { left: 316, right: 369, top: 451, bottom: 506 }
+      ];
+      return giftBounds.some((bounds) =>
+        point.x >= bounds.left && point.x <= bounds.right
+        && point.y >= bounds.top && point.y <= bounds.bottom
+      );
+    }
+
+    function addOrnamentAt(clientX, clientY) {
+      const point = getCanvasPoint(clientX, clientY);
+      const screenX = point.x - 250;
+      const treeY = point.y - 22;
+      if (treeY < 48 || treeY > 390) {
+        treeHelp.textContent = "点在树枝上，才能挂上彩球。";
+        return false;
+      }
+      const progress = Math.min(1, (treeY - 48) / 338);
+      if (Math.abs(screenX) > 14 + progress * 148 + 18) {
+        treeHelp.textContent = "再靠近一些树枝，就能挂上彩球啦。";
+        return false;
+      }
+
+      const cosine = Math.cos(rotation);
+      const sine = Math.sin(rotation);
+      customOrnaments.push({
+        x: screenX * cosine,
+        y: treeY,
+        z: screenX * sine,
+        size: 5.2 + Math.random() * 2,
+        color: Math.random()
+      });
+      if (customOrnaments.length > 50) customOrnaments.shift();
+      clearOrnamentsButton.disabled = false;
+      treeHelp.textContent = `彩球挂好啦！你添加了 ${customOrnaments.length} 个新挂饰。`;
+      return true;
+    }
+
+    clearOrnamentsButton.addEventListener("click", () => {
+      customOrnaments.length = 0;
+      clearOrnamentsButton.disabled = true;
+      treeHelp.textContent = "新挂饰已收好，可以继续装饰圣诞树。";
+    });
+
     treeViewport.addEventListener("pointerdown", (event) => {
       if (event.button !== 0) return;
       dragging = true;
       previousPointerX = event.clientX;
+      pointerStartX = event.clientX;
+      pointerStartY = event.clientY;
+      pointerMoved = false;
       spinEnabled = false;
       treeScene.classList.remove("spinning");
       document.getElementById("spin-button").setAttribute("aria-pressed", "false");
       document.querySelector("#spin-button span:last-child").textContent = "转一圈";
-      treeViewport.setPointerCapture(event.pointerId);
+      if (event.pointerId !== undefined) treeViewport.setPointerCapture(event.pointerId);
     });
 
     treeViewport.addEventListener("pointermove", (event) => {
       if (!dragging) return;
+      if (Math.hypot(event.clientX - pointerStartX, event.clientY - pointerStartY) > 5) pointerMoved = true;
       rotation += (event.clientX - previousPointerX) * .006;
       previousPointerX = event.clientX;
     });
 
-    const stopDragging = () => { dragging = false; };
-    treeViewport.addEventListener("pointerup", stopDragging);
-    treeViewport.addEventListener("pointercancel", stopDragging);
+    treeViewport.addEventListener("pointerup", (event) => {
+      if (dragging && !pointerMoved) {
+        if (giftWasClicked(event.clientX, event.clientY)) openGiftSurprise();
+        else addOrnamentAt(event.clientX, event.clientY);
+      }
+      dragging = false;
+    });
+    treeViewport.addEventListener("pointercancel", () => { dragging = false; });
     treeViewport.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        const bounds = treeCanvas.getBoundingClientRect();
+        addOrnamentAt(bounds.left + bounds.width / 2, bounds.top + bounds.height * .42);
+        return;
+      }
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
       rotation += event.key === "ArrowRight" ? .26 : -.26;
@@ -1081,9 +1741,12 @@
     document.getElementById("theme-button").addEventListener("click", () => {
       currentTheme = (currentTheme + 1) % themes.length;
       treeScene.dataset.theme = themes[currentTheme];
+      document.querySelector("#theme-button span:last-child").textContent =
+        `配色：${["森林绿", "冰雪蓝", "莓果红"][currentTheme]}`;
     });
 
     document.getElementById("snow-button").addEventListener("click", () => {
+      if (reducedMotion) return;
       const sky = document.getElementById("sky");
       for (let index = 0; index < 34; index += 1) {
         const flake = document.createElement("span");
@@ -1094,6 +1757,31 @@
         flake.style.animationDelay = `${Math.random() * .8}s`;
         sky.appendChild(flake);
         window.setTimeout(() => flake.remove(), 6000);
+      }
+    });
+
+    motionButton.addEventListener("click", () => {
+      reducedMotion = !reducedMotion;
+      document.body.classList.toggle("reduce-motion", reducedMotion);
+      motionButton.setAttribute("aria-pressed", String(reducedMotion));
+      motionButton.querySelector("span").textContent = `减少动画：${reducedMotion ? "开启" : "关闭"}`;
+      document.getElementById("snow-button").disabled = reducedMotion;
+      const spinButton = document.getElementById("spin-button");
+      spinButton.disabled = reducedMotion;
+      if (reducedMotion && spinEnabled) {
+        spinEnabled = false;
+        treeScene.classList.remove("spinning");
+        spinButton.setAttribute("aria-pressed", "false");
+        spinButton.querySelector("span:last-child").textContent = "转一圈";
+      } else if (!reducedMotion) {
+        frameTime = 0;
+        createAmbientSnow();
+        window.requestAnimationFrame(animateTree);
+      }
+      try {
+        window.localStorage.setItem(reducedMotionStorageKey, reducedMotion ? "1" : "0");
+      } catch {
+        treeHelp.textContent = "动画偏好已应用，但此浏览器无法保存设置。";
       }
     });
 
@@ -1181,6 +1869,13 @@
     const beatLength = .34;
     let musicBus;
 
+    musicVolume.addEventListener("input", () => {
+      const percent = Number(musicVolume.value);
+      musicVolume.setAttribute("aria-valuetext", `${percent}%`);
+      if (musicBus) musicBus.gain.value = percent / 100 * .62;
+    });
+    musicVolume.setAttribute("aria-valuetext", `${musicVolume.value}%`);
+
     function playBell(frequency, startAt, duration, volume) {
       [[1, 1], [2, .28], [3, .08]].forEach(([partial, level]) => {
         const oscillator = audioContext.createOscillator();
@@ -1236,7 +1931,7 @@
         await audioContext.resume();
         if (!musicBus) {
           musicBus = audioContext.createGain();
-          musicBus.gain.value = .62;
+          musicBus.gain.value = Number(musicVolume.value) / 100 * .62;
           musicBus.connect(audioContext.destination);
         }
         musicBlocked = false;
@@ -1273,11 +1968,12 @@
     document.addEventListener("keydown", startMusicOnGesture, true);
     startMusic();
 
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    function createAmbientSnow() {
       const sky = document.getElementById("sky");
+      if (sky.querySelector(".ambient-snow")) return;
       for (let i = 0; i < 32; i += 1) {
         const flake = document.createElement("span");
-        flake.className = "snow";
+        flake.className = "snow ambient-snow";
         flake.style.left = `${Math.random() * 100}%`;
         flake.style.opacity = `${0.25 + Math.random() * 0.65}`;
         flake.style.animationDuration = `${9 + Math.random() * 15}s`;
@@ -1286,6 +1982,7 @@
         sky.appendChild(flake);
       }
     }
+    if (!reducedMotion) createAmbientSnow();
   </script>
 </body>
 </html>
